@@ -12,7 +12,7 @@ export const business = {
   hours: '9:00 AM to 10:00 PM',
   location: 'Latur, Maharashtra, India',
   homeDelivery: true,
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? '',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://market-n-basket.vercel.app',
   social: { instagram: '', facebook: '' },
   branches: [
     {
