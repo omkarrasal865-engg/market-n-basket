@@ -1,6 +1,6 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
+import { Inter, Manrope } from 'next/font/google'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { WhatsappFloat } from '@/components/whatsapp-float'
@@ -8,7 +8,7 @@ import { business } from '@/src/config/business'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta' })
+const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' } )
 
 export const metadata: Metadata = {
   metadataBase: business.siteUrl ? new URL(business.siteUrl) : undefined,
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#166534',
+  themeColor: '#F97316',
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className="bg-background"><body className={`${inter.variable} ${jakarta.variable} font-sans antialiased`}><SiteHeader />{children}<SiteFooter /><WhatsappFloat />{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
+  return <html lang="en" className="bg-background"><body className={`${inter.variable} ${manrope.variable} font-sans antialiased`}><SiteHeader />{children}<SiteFooter /><WhatsappFloat />{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
 }

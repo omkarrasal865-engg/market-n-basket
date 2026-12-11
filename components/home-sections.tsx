@@ -1,61 +1,131 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowRight, ArrowUpRight, BadgeCheck, Clock3, HeartHandshake, House, MapPin, MessageCircle, PackageCheck, Phone, ShoppingBasket, Sparkles, Truck, Utensils, Leaf, Boxes, Baby, Coffee, Milk, Cookie, SprayCan, ChefHat } from 'lucide-react'
+import { ArrowDownRight, ArrowRight, ArrowUpRight, BadgeCheck, Clock3, HeartHandshake, MapPin, MessageCircle, Phone, ShoppingBasket, Sparkles, Truck } from 'lucide-react'
 import { business, mapsLink, whatsappLink } from '@/src/config/business'
 
-const categoryIcons = [Utensils, Cookie, Milk, Coffee, Sparkles, SprayCan, ChefHat, Cookie, Baby]
-const reasons = [
-  { icon: BadgeCheck, title: 'Quality Products', text: 'Everyday essentials selected to serve your household needs.' },
-  { icon: Sparkles, title: 'Affordable Shopping', text: 'Everyday value across a wide range of grocery essentials.' },
-  { icon: Boxes, title: 'Wide Product Variety', text: 'Groceries, personal care, home essentials and more in one place.' },
-  { icon: MapPin, title: 'Convenient Locations', text: 'Find us on Katpur Road and Ausa Road in Latur.' },
-  { icon: HeartHandshake, title: 'Friendly Service', text: 'A welcoming neighbourhood shopping experience.' },
-  { icon: Truck, title: 'Home Delivery', text: 'Ask us on WhatsApp about availability and delivery details.' },
+const serviceBenefits = [
+  { icon: BadgeCheck, label: 'Quality Products' },
+  { icon: Sparkles, label: 'Everyday Value' },
+  { icon: Truck, label: 'Home Delivery' },
+  { icon: MapPin, label: 'Two Convenient Stores' },
+  { icon: HeartHandshake, label: 'Friendly Customer Service' },
 ]
-const wa = {
+const messages = {
   general: 'Hello Market N Basket! I would like to know more about your products and services.',
   products: 'Hello Market N Basket! I have a question about your products.',
   delivery: 'Hello Market N Basket! I would like to enquire about home delivery.',
   offers: 'Hello Market N Basket! Please share your latest offers and promotions.',
 }
 
-function SectionIntro({ eyebrow, title, text, light = false }: { eyebrow: string; title: string; text?: string; light?: boolean }) {
-  return <div className={`section-intro${light ? ' section-intro-light' : ''}`}><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{text && <p>{text}</p>}</div>
+function SectionHeading({ title, text, kicker }: { title: string; text?: string; kicker?: string }) {
+  return <div className="section-heading">
+    {kicker && <span className="section-kicker">{kicker}</span>}
+    <h2>{title}</h2>
+    {text && <p>{text}</p>}
+  </div>
+}
+
+function HeroSection() {
+  return <section className="hero" id="home">
+    <div className="hero-media"><Image src="/market-basket-campaign.png" alt="Fresh groceries and a reusable shopping bag arranged for Market N Basket" fill priority sizes="100vw" className="hero-image" /></div>
+    <div className="hero-wash" aria-hidden="true" />
+    <div className="shell hero-inner">
+      <div className="hero-copy">
+        <span className="hero-kicker">WELCOME TO MARKET N BASKET</span>
+        <h1>Everything You Need.<br /><span>All in One Basket.</span></h1>
+        <p>Discover quality groceries, everyday essentials and convenient shopping at your neighbourhood supermarket in Latur.</p>
+        <div className="hero-actions">
+          <Link className="button button-primary" href="#categories">Explore Categories <ArrowRight size={18} /></Link>
+          <a className="button button-light-outline" href={whatsappLink(messages.general)} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Shop via WhatsApp</a>
+        </div>
+        <div className="hero-subline"><span className="hero-subline-mark" />Two Stores. Everyday Essentials. Home Delivery.</div>
+      </div>
+    </div>
+    <a className="hero-scroll" href="#benefits" aria-label="Scroll to shopping benefits"><ArrowDownRight size={19} /></a>
+  </section>
+}
+
+function BenefitsStrip() {
+  return <section className="benefits-strip" id="benefits" aria-label="Shopping benefits">
+    <div className="shell benefits-inner">{serviceBenefits.map(({ icon: Icon, label }) => <div className="benefit-item" key={label}><Icon size={20} strokeWidth={1.8} aria-hidden="true" /><span>{label}</span></div>)}</div>
+  </section>
+}
+
+function CategoriesSection() {
+  return <section className="categories-section section-pad" id="categories">
+    <div className="shell">
+      <SectionHeading title="Shop by Category" text="Everything your home needs, all in one place." kicker="THE EVERYDAY SHOP" />
+      <div className="category-grid">{business.categories.map((category) => <a className="category-item" href={whatsappLink(`${messages.products} I am interested in ${category.name}.`)} target="_blank" rel="noreferrer" key={category.name}>
+        <span className="category-image-wrap"><Image src={category.image} alt={category.alt} fill sizes="(max-width: 560px) 38vw, (max-width: 900px) 22vw, 13vw" className="category-image" /></span>
+        <span className="category-name">{category.name}<ArrowUpRight size={14} aria-hidden="true" /></span>
+      </a>)}</div>
+      <a className="text-link categories-link" href={whatsappLink(messages.products)} target="_blank" rel="noreferrer">Ask us about our range <ArrowRight size={16} /></a>
+    </div>
+  </section>
+}
+
+function OffersSection() {
+  const [feature, ...sideOffers] = business.offers
+  return <section className="offers-section section-pad" id="offers">
+    <div className="shell">
+      <div className="offers-topline"><SectionHeading title="Good things for your everyday." text="Ask our team on WhatsApp about current in-store promotions." kicker="A LITTLE SOMETHING EXTRA" /><a className="button button-orange-outline" href={whatsappLink(messages.offers)} target="_blank" rel="noreferrer">Discover our latest offers <ArrowRight size={17} /></a></div>
+      <div className="offer-editorial">
+        <a className="offer-feature" href={whatsappLink(messages.offers)} target="_blank" rel="noreferrer">
+          <Image src={feature.image} alt={feature.alt} fill sizes="(max-width: 760px) 100vw, 58vw" className="offer-photo" />
+          <span className="offer-caption"><span className="offer-kicker">MARKET N BASKET · EVERYDAY</span><strong>{feature.title}</strong><span className="offer-link">Ask us on WhatsApp <ArrowUpRight size={17} /></span></span>
+        </a>
+        <div className="offer-side">{sideOffers.map((offer, index) => <a className={`offer-small offer-small-${index + 1}`} href={whatsappLink(messages.offers)} target="_blank" rel="noreferrer" key={offer.title}>
+          <Image src={offer.image} alt={offer.alt} fill sizes="(max-width: 760px) 100vw, 40vw" className="offer-photo" />
+          <span className="offer-small-wash" aria-hidden="true" />
+          <span className="offer-small-caption"><strong>{offer.title}</strong><span>Enquire for details <ArrowUpRight size={15} /></span></span>
+        </a>)}</div>
+      </div>
+      <p className="offers-note">No offers are listed here. Contact us on WhatsApp to discover our latest promotions.</p>
+    </div>
+  </section>
+}
+
+function AboutSection() {
+  return <section className="about-section section-pad" id="about">
+    <div className="shell about-grid">
+      <div className="about-image-wrap"><Image src="/market-basket-hero.png" alt="Fresh everyday ingredients arranged in a shopping basket" fill sizes="(max-width: 760px) 100vw, 48vw" className="about-image" /><span className="about-image-label">GOOD FOOD. EVERYDAY LIFE.</span></div>
+      <div className="about-copy"><span className="section-kicker">A LOCAL STORY, SINCE 2023</span><h2>Your Trusted Neighbourhood Supermarket</h2><p>Market N Basket brings groceries, daily essentials, household products and personal care together for families across Latur.</p><p>With two convenient locations, a welcoming shopping experience and home delivery available, we make it easier to take care of everyday needs.</p><Link href="#stores" className="text-link">Meet us in Latur <ArrowRight size={16} /></Link></div>
+    </div>
+  </section>
+}
+
+function DeliverySection() {
+  return <section className="delivery-section" id="delivery">
+    <div className="delivery-banner">
+      <Image src="/market-basket-delivery.png" alt="Paper grocery bags and fresh everyday essentials at home" fill sizes="100vw" className="delivery-photo" />
+      <div className="delivery-wash" aria-hidden="true" />
+      <div className="shell delivery-content"><span className="delivery-kicker"><ShoppingBasket size={17} /> YOUR EVERYDAY, MADE EASIER</span><h2>Your Everyday Essentials,<br />Delivered to Your Doorstep.</h2><p>Send us your grocery requirements on WhatsApp and enjoy convenient home delivery from Market N Basket.</p><a className="button button-dark-orange" href={whatsappLink(messages.delivery)} target="_blank" rel="noreferrer">Order on WhatsApp <ArrowRight size={18} /></a><small>Availability and delivery charges can be confirmed through WhatsApp.</small></div>
+    </div>
+  </section>
+}
+
+function StoresSection() {
+  return <section className="stores-section section-pad" id="stores">
+    <div className="shell">
+      <div className="stores-heading"><SectionHeading title="Two Stores. One Trusted Brand." text="Visit us in Latur. Both stores welcome you daily from 9 AM to 10 PM." kicker="COME BY, WE’RE HERE" /><span className="stores-count">02 <small>LOCATIONS<br />IN LATUR</small></span></div>
+      <div className="store-list">{business.branches.map((branch, index) => <article className="store-row" key={branch.name}>
+        <span className="store-number">0{index + 1}</span>
+        <div className="store-main"><span className="store-label">MARKET N BASKET</span><h3>{branch.name}</h3><p><MapPin size={16} />{branch.address}</p></div>
+        <div className="store-hours"><Clock3 size={16} /><span>Open daily<strong>9:00 AM – 10:00 PM</strong></span></div>
+        <div className="store-actions"><a className="store-directions" href={mapsLink(branch.mapQuery)} target="_blank" rel="noreferrer">Get Directions <ArrowUpRight size={17} /></a><a className="store-call" href={`tel:${business.phone}`} aria-label={`Call Market N Basket ${branch.name}`}><Phone size={16} /></a></div>
+      </article>)}</div>
+    </div>
+  </section>
+}
+
+function ContactSection() {
+  return <section className="contact-section section-pad" id="contact">
+    <div className="shell contact-grid"><div className="contact-intro"><span className="section-kicker">WE’RE JUST A MESSAGE AWAY</span><h2>Need a hand with your everyday shop?</h2><p>Talk to our team about products, store details or home delivery.</p><a className="button button-primary" href={whatsappLink(messages.general)} target="_blank" rel="noreferrer"><MessageCircle size={18} /> WhatsApp us</a></div>
+      <div className="contact-information"><div><span>CALL</span><a href={`tel:${business.phone}`}>{business.phoneDisplay}</a></div><div><span>WHATSAPP</span><a href={whatsappLink(messages.general)} target="_blank" rel="noreferrer">{business.whatsappDisplay}</a></div><div><span>EMAIL</span><a href={`mailto:${business.email}`}>{business.email}</a></div><div><span>STORE HOURS</span><strong>Daily · 9 AM – 10 PM</strong></div><div className="contact-registered"><span>REGISTERED BUSINESS</span><strong>{business.registeredName}</strong><small>{business.location}</small></div></div>
+    </div>
+  </section>
 }
 
 export function HomeSections() {
-  return <>
-    <section className="hero" id="home">
-      <div className="hero-inner shell">
-        <div className="hero-copy">
-          <div className="eyebrow hero-eyebrow"><span className="eyebrow-dot" /> YOUR NEIGHBOURHOOD SUPERMARKET</div>
-          <h1>Everything You Need.<br /><em>All in One Basket.</em></h1>
-          <p>Discover quality groceries, daily essentials, household products and more at Market N Basket. Enjoy a convenient shopping experience at our two stores in Latur, with home delivery available.</p>
-          <div className="hero-actions"><Link className="button button-primary" href="#categories">Explore our categories <ArrowRight size={17} /></Link><a className="button button-outline" href={whatsappLink(wa.general)} target="_blank" rel="noreferrer"><MessageCircle size={17} /> Shop via WhatsApp</a></div>
-          <div className="hero-proof"><div><span className="proof-icon"><MapPin size={17} /></span><span><strong>Two stores</strong><small>In Latur</small></span></div><div><span className="proof-icon"><Truck size={17} /></span><span><strong>Home delivery</strong><small>Available</small></span></div><div><span className="proof-icon"><BadgeCheck size={17} /></span><span><strong>Quality products</strong><small>For everyday</small></span></div><div><span className="proof-icon"><Clock3 size={17} /></span><span><strong>Open daily</strong><small>9 AM – 10 PM</small></span></div></div>
-        </div>
-        <div className="hero-visual"><Image src="/market-basket-hero.png" alt="A basket of fresh produce and everyday groceries" fill priority sizes="(max-width: 768px) 100vw, 52vw" className="hero-image" /><div className="hero-image-note"><span className="note-icon"><Leaf size={18} /></span><span><strong>Your everyday basket</strong><small>Fresh choices for every home</small></span></div></div>
-      </div>
-      <a className="scroll-cue" href="#about"><span>DISCOVER MORE</span><ArrowDown size={15} /></a>
-    </section>
-
-    <section className="about-section section-pad" id="about"><div className="shell about-grid">
-      <div className="about-image-wrap"><Image src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85" alt="Fresh produce arranged in a grocery market" fill sizes="(max-width: 768px) 100vw, 45vw" className="cover-image" /><div className="about-caption"><span className="caption-number">’23</span><span>Rooted in Latur.<br />Here for your everyday.</span></div></div>
-      <div className="about-copy"><span className="eyebrow">A LITTLE ABOUT US</span><h2>Your trusted neighbourhood supermarket</h2><p>Established in 2023, Market N Basket is a supermarket serving customers across Latur, Maharashtra. We bring together a wide range of groceries, daily essentials, household products, personal care items and everyday necessities under one roof.</p><p>Our aim is to make everyday shopping convenient, affordable and enjoyable through quality products, a welcoming shopping environment and customer-focused service.</p><p>With two convenient locations in Latur and home delivery services, Market N Basket is committed to serving the everyday needs of families and our local community.</p><div className="about-facts"><div><strong>2023</strong><span>Established</span></div><div><strong>02</strong><span>Store locations</span></div><div><strong>Everyday</strong><span>Customer-focused</span></div></div><Link href="#stores" className="text-link">Find your nearest store <ArrowRight size={16} /></Link></div>
-    </div></section>
-
-    <section className="categories-section section-pad" id="categories"><div className="shell"><SectionIntro eyebrow="THE EVERYDAY RANGE" title="Everything your home needs" text="Explore our wide range of products for your everyday shopping needs." /><div className="category-grid">{business.categories.map((item, index) => { const Icon = categoryIcons[index]; return <a className="category-card" href={whatsappLink(`${wa.products} I am interested in ${item.name}.`)} target="_blank" rel="noreferrer" key={item.name}><div className="category-photo"><Image src={item.image} alt={item.alt} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="cover-image" /><span className="category-icon"><Icon size={18} /></span></div><div className="category-info"><h3>{item.name}</h3><p>{item.description}</p><span className="card-arrow" aria-label={`Enquire about ${item.name}`}><ArrowUpRight size={17} /></span></div></a>})}</div></div></section>
-
-    <section className="offers-section section-pad" id="offers"><div className="shell"><div className="offers-heading"><SectionIntro eyebrow="GOOD THINGS, ALL AROUND" title="More savings. More happiness." text="Discover exciting supermarket offers, seasonal promotions and special savings at Market N Basket." /><a className="button button-orange" href={whatsappLink(wa.offers)} target="_blank" rel="noreferrer">Get latest offers <ArrowRight size={17} /></a></div><div className="offers-grid">{business.offers.map((offer, index) => <article className={`offer-card offer-card-${index + 1}`} key={offer.title}><Image src={offer.image} alt={offer.alt} fill sizes="(max-width: 700px) 100vw, 33vw" className="cover-image" /><div className="offer-shade" /><div className="offer-content"><span className="offer-label">{['IN STORE', 'SEASONAL', 'EVERYDAY'][index]}</span><h3>{offer.title}</h3><p>{offer.description}</p><a href={whatsappLink(wa.offers)} target="_blank" rel="noreferrer" aria-label={`Ask about ${offer.title}`}><ArrowUpRight size={19} /></a></div></article>)}</div><p className="offers-disclaimer">Contact us on WhatsApp to discover our latest offers and promotions.</p></div></section>
-
-    <section className="why-section section-pad"><div className="shell"><SectionIntro eyebrow="THE MARKET N BASKET DIFFERENCE" title="Everyday shopping, made better" text="A local supermarket experience shaped around what your household needs." /><div className="feature-grid">{reasons.map(({ icon: Icon, title, text }) => <article className="feature-item" key={title}><span className="feature-icon"><Icon size={21} strokeWidth={1.7} /></span><div><h3>{title}</h3><p>{text}</p></div></article>)}</div></div></section>
-
-    <section className="delivery-section section-pad" id="delivery"><div className="shell delivery-panel"><div className="delivery-copy"><span className="eyebrow eyebrow-light"><Truck size={15} /> HERE WHEN YOU NEED US</span><h2>Your groceries, delivered to your doorstep</h2><p>Enjoy the convenience of shopping from home with Market N Basket. Connect with us on WhatsApp to enquire about product availability, place your grocery requirements and confirm delivery details.</p><a className="button button-white" href={whatsappLink(wa.delivery)} target="_blank" rel="noreferrer">Order on WhatsApp <ArrowRight size={17} /></a><small>Delivery availability and charges can be confirmed through WhatsApp.</small></div><div className="delivery-steps">{[['01', 'Send your requirements', 'Tell us what you need on WhatsApp.'], ['02', 'Confirm the details', 'Check availability and order details with our team.'], ['03', 'Receive your order', 'Confirm delivery arrangements directly with us.']].map(([number, title, text]) => <div className="delivery-step" key={number}><span className="step-number">{number}</span><div><h3>{title}</h3><p>{text}</p></div><ArrowRight size={16} /></div>)}</div></div></section>
-
-    <section className="stores-section section-pad" id="stores"><div className="shell"><SectionIntro eyebrow="TWO CONVENIENT LOCATIONS" title="Find your nearest Market N Basket" text="Drop by for your everyday essentials. Both stores are open from 9 AM to 10 PM." /><div className="store-grid">{business.branches.map((branch, index) => <article className="store-card" key={branch.name}><div className={`store-photo${branch.image ? '' : ' store-photo-empty'}`}>{branch.image ? <Image src={branch.image} alt={branch.imageAlt} fill sizes="(max-width: 700px) 100vw, 50vw" className="cover-image" /> : <div className="store-photo-placeholder"><MapPin size={29} strokeWidth={1.4} /><span>FIND US IN LATUR</span><strong>{branch.name}</strong></div>}<span className="store-index">0{index + 1} / LATUR</span></div><div className="store-details"><span className="eyebrow">MARKET N BASKET</span><h3>{branch.name}</h3><p className="store-address"><MapPin size={17} />{branch.address}</p><p className="store-hours"><Clock3 size={16} /> Daily · 9:00 AM – 10:00 PM</p><div className="store-actions"><a className="button button-primary" href={mapsLink(branch.mapQuery)} target="_blank" rel="noreferrer">Get directions <ArrowUpRight size={15} /></a><a className="button button-small-outline" href={`tel:${business.phone}`}><Phone size={15} /> Call now</a></div></div></article>)}</div></div></section>
-
-    {business.gallery.length > 0 && <section className="gallery-section section-pad"><div className="shell"><SectionIntro eyebrow="A LOOK AROUND" title="Inside Market N Basket" text="A few moments from our stores and the products we bring together." /><div className="gallery-grid">{business.gallery.map((image) => <div className="gallery-image" key={image.src}><Image src={image.src} alt={image.alt} fill sizes="(max-width: 700px) 100vw, 33vw" className="cover-image" /></div>)}</div></div></section>}
-
-    <section className="contact-section section-pad" id="contact"><div className="shell contact-grid"><div className="contact-heading"><span className="eyebrow">LET’S TALK</span><h2>We’re here to help.</h2><p>Have a question about our products, stores or home delivery? Reach out to our team — we’d be happy to help.</p><a href={whatsappLink(wa.general)} className="contact-whatsapp" target="_blank" rel="noreferrer"><MessageCircle size={19} /> Chat with us on WhatsApp <ArrowUpRight size={17} /></a></div><div className="contact-details"><div><span>BUSINESS</span><strong>{business.brand}</strong><small>{business.registeredName}</small></div><div><span>CALL US</span><a href={`tel:${business.phone}`}>{business.phoneDisplay}</a></div><div><span>EMAIL</span><a href={`mailto:${business.email}`}>{business.email}</a></div><div><span>FIND US</span><strong>{business.location}</strong></div><div><span>STORE HOURS</span><strong>Daily, 9:00 AM – 10:00 PM</strong></div><div><span>HOME DELIVERY</span><strong>Available · Ask us for details</strong></div></div></div></section>
-  </>
+  return <><HeroSection /><BenefitsStrip /><CategoriesSection /><OffersSection /><AboutSection /><DeliverySection /><StoresSection /><ContactSection /></>
 }
