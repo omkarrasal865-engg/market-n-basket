@@ -50,7 +50,9 @@ h1,h2,h3 { @apply font-serif; letter-spacing: -.045em; }
 .announcement-divider { width: 3px; height: 3px; border-radius: 50%; background: #fff; }
 .site-header { position: sticky; top: 0; z-index: 35; background: var(--white); border-bottom: 1px solid var(--border); }
 .nav-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-.brand { display: inline-flex; align-items: center; min-width: 228px; }
+.brand { display: inline-flex; align-items: center; min-width: 228px; gap: 10px; }
+.brand-logo-crop { position: relative; display: block; flex: 0 0 68px; width: 68px; height: 49px; overflow: hidden; background: var(--white); }
+.brand-logo-icon { object-fit: cover; object-position: center top; }
 .brand-copy { display: flex; flex-direction: column; line-height: 1.05; }
 .brand-copy strong { color: var(--ink); font-family: var(--font-serif); font-size: 22px; font-weight: 800; letter-spacing: -.065em; white-space: nowrap; }
 .brand-copy strong i { color: var(--orange); font-style: normal; }
@@ -201,9 +203,8 @@ h1,h2,h3 { @apply font-serif; letter-spacing: -.045em; }
 
 .site-footer { padding: 63px 0 0; color: #fff9f2; background: var(--ink); }
 .footer-grid { display: grid; grid-template-columns: 1.15fr .7fr 1.35fr .9fr; gap: 38px; padding-bottom: 43px; }
-.footer-brand .brand-copy strong { color: var(--white); }
-.footer-brand .brand-copy small { color: #d0cbc6; }
-.footer-brand .brand-copy strong i { color: #ff9b57; }
+.footer-brand { min-width: 0; width: max-content; margin-bottom: 17px; padding: 3px; background: var(--white); }
+.footer-brand-logo { display: block; width: 94px; height: 96px; object-fit: contain; background: var(--white); }
 .footer-brand-block > p { max-width: 290px; margin: 18px 0 0; color: #cbc6c0; font-size: 13px; line-height: 1.7; }
 .footer-grid h3 { margin: 2px 0 18px; color: #ff9b57; font-family: var(--font-sans); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 .footer-grid ul { display: flex; flex-direction: column; gap: 11px; margin: 0; padding: 0; list-style: none; }

@@ -13,21 +13,21 @@ const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' } )
 export const metadata: Metadata = {
   metadataBase: business.siteUrl ? new URL(business.siteUrl) : undefined,
   title: 'Market N Basket | Supermarket & Grocery Store in Latur',
-  description: 'Market N Basket is your neighbourhood supermarket in Latur, offering groceries, daily essentials, household products, exciting offers and home delivery through two convenient store locations.',
+  description: 'Market N Basket is your neighbourhood supermarket in Latur, offering groceries, daily essentials, household products, exciting offers and home delivery through three convenient store locations.',
   applicationName: business.brand,
   openGraph: {
     title: 'Market N Basket | Supermarket & Grocery Store in Latur',
-    description: 'Your everyday needs, all in one basket. Visit our two convenient stores in Latur.',
+    description: 'Your everyday needs, all in one basket. Visit our three convenient stores in Latur.',
     images: business.siteUrl ? [`${business.siteUrl}/market-basket-hero.png`] : undefined,
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Market N Basket | Supermarket & Grocery Store in Latur',
-    description: 'Your everyday needs, all in one basket. Visit our two convenient stores in Latur.',
+    description: 'Your everyday needs, all in one basket. Visit our three convenient stores in Latur.',
     images: business.siteUrl ? [`${business.siteUrl}/market-basket-hero.png`] : undefined,
   },
-  icons: { icon: '/icon.svg', apple: '/apple-icon.png' },
+  icons: { icon: business.logoPath, apple: business.logoPath },
 }
 
 export const viewport: Viewport = {

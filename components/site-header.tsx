@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
@@ -35,6 +36,7 @@ export function SiteHeader() {
       <header className="site-header">
         <div className="shell nav-inner">
           <Link href="/" className="brand" aria-label="Market N Basket home" onClick={() => setOpen(false)}>
+            <span className="brand-logo-crop"><Image src={business.logoPath} alt="" fill priority sizes="68px" className="brand-logo-icon" /></span>
             <span className="brand-copy"><strong>Market <i>N</i> Basket</strong><small>GROCERIES · ESSENTIALS · LATUR</small></span>
           </Link>
           <nav className="desktop-nav" aria-label="Main navigation">
