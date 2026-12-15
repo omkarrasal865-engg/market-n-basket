@@ -412,3 +412,185 @@ h1,h2,h3 { @apply font-serif; letter-spacing: -.045em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+/* =========================================
+   HEADER & NAVIGATION IMPROVEMENTS
+   ========================================= */
+
+html {
+  scroll-padding-top: 100px;
+}
+
+.nav-inner {
+  min-height: 86px;
+  gap: 24px;
+}
+
+/* Brand and logo */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-width: 0;
+  gap: 12px;
+}
+
+.brand-logo-crop {
+  position: relative;
+  flex: 0 0 72px;
+  width: 72px;
+  height: 54px;
+  overflow: hidden;
+}
+
+.brand-logo-icon {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.brand-copy strong {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.brand-copy strong i {
+  color: var(--orange);
+  font-style: normal;
+}
+
+.brand-copy small {
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  margin-top: 5px;
+}
+
+/* Desktop navigation */
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 30px);
+}
+
+.desktop-nav a {
+  font-size: 17px;
+  font-weight: 650;
+  white-space: nowrap;
+  padding: 12px 0;
+  transition: color 0.2s ease;
+}
+
+/* Active section colour */
+
+.desktop-nav a:hover,
+.desktop-nav a[aria-current="page"],
+.desktop-nav a[aria-current="location"] {
+  color: var(--orange-deep);
+}
+
+.desktop-nav a::after {
+  height: 3px;
+  bottom: 3px;
+  border-radius: 2px;
+}
+
+.desktop-nav a:hover::after,
+.desktop-nav a[aria-current="page"]::after,
+.desktop-nav a[aria-current="location"]::after {
+  transform: scaleX(1);
+}
+
+/* WhatsApp button */
+
+.nav-cta {
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Tablet responsiveness */
+
+@media (max-width: 1200px) {
+  .desktop-nav,
+  .nav-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    color: var(--ink);
+    background: var(--white);
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 5px 20px 17px;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+  }
+
+  .mobile-nav a {
+    padding: 12px 0;
+    font-size: 16px;
+    font-weight: 650;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mobile-nav .mobile-whatsapp {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 10px;
+    padding: 12px 14px;
+    border: 0;
+    color: var(--white);
+    background: var(--orange);
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 560px) {
+  .nav-inner {
+    min-height: 72px;
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-logo-crop {
+    flex-basis: 48px;
+    width: 48px;
+    height: 38px;
+  }
+
+  .brand-copy strong {
+    font-size: clamp(16px, 4.3vw, 21px);
+  }
+
+  .brand-copy small {
+    font-size: 7px;
+    letter-spacing: 0.09em;
+  }
+
+  .mobile-nav a {
+    font-size: 16px;
+  }
+}
+
+.mobile-nav a[aria-current="page"],
+.mobile-nav a[aria-current="location"] {
+  color: var(--orange-deep);
+}

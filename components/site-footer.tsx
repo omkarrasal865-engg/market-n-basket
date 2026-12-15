@@ -13,7 +13,7 @@ export function SiteFooter() {
     <div className="shell footer-grid">
       <div className="footer-brand-block">
         <Link href="/" className="brand footer-brand" aria-label="Market N Basket home"><Image src={business.logoPath} alt="Market N Basket Mart official logo" width={110} height={112} className="brand-logo footer-brand-logo" /></Link>
-        <p>Your neighbourhood supermarket for groceries, everyday essentials and more. Serving Latur with three convenient locations and home delivery available.</p>
+        <p>Your neighbourhood supermarket for groceries, everyday essentials and more. Serving Latur with three convenient locations and Free home delivery available.</p>
         <div className="social-links">{socials.map(({ label, url }) => <a href={url} key={label} aria-label={label} target="_blank" rel="noreferrer"><span>{label}</span><ArrowUpRight size={14} /></a>)}</div>
       </div>
       <div><h3>Explore</h3><ul><li><Link href="/#about">About us</Link></li><li><Link href="/#categories">Categories</Link></li><li><Link href="/#offers">Offers</Link></li><li><Link href="/#stores">Our stores</Link></li><li><Link href="/#contact">Contact</Link></li></ul></div>

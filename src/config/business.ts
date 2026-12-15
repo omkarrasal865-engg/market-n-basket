@@ -38,10 +38,10 @@ export const business = {
     },
   ],
   categories: [
-    { name: 'Grocery & Staples', description: 'Everyday essentials for your kitchen.', image: '/category-grocery.png', alt: 'Rice, lentils, spices and fresh pantry ingredients' },
+    { name: 'Grocery & Staples', description: 'Everyday essentials for your kitchen.', image: '/category-grocery.png', alt:'Rice, lentils, packaged spices and pantry staples' },
     { name: 'Snacks & Packaged Foods', description: 'Something tasty for every moment.', image: '/category-snacks.png', alt: 'Packaged snacks, biscuits and roasted nuts' },
     { name: 'Dairy Products', description: 'Daily dairy and chilled favourites.', image: '/category-dairy.png', alt: 'Milk, yogurt, butter and cheese' },
-    { name: 'Beverages', description: 'Refreshments for every day.', image: '/category-beverages.png', alt: 'Juice, tea, coffee and bottled water' },
+    { name: 'Stationary', description: 'All kind of stationary items.', image: '/stationary.png', alt: 'Pen, Sketch-pens, Stapler, Calculator and all stationary' },
     { name: 'Personal Care', description: 'Care for you and your family.', image: '/category-personal-care.png', alt: 'Shampoo, lotion, toothbrush and soap' },
     { name: 'Home & Cleaning Essentials', description: 'Keep your home fresh and cared for.', image: '/category-cleaning.png', alt: 'Cleaning spray, dish soap and cloth' },
     { name: 'Kitchen & Household Products', description: 'Useful everyday things for your home.', image: '/category-kitchen.png', alt: 'Kitchen utensils, saucepan and storage containers' },
@@ -50,8 +50,8 @@ export const business = {
   ],
   offers: [
     { title: 'Everyday Essentials, Everyday Value', description: 'Enquire on WhatsApp about everyday product availability.', image: '/market-basket-campaign.png', alt: 'Everyday groceries arranged for a supermarket campaign' },
-    { title: 'Discover Our Latest Offers', description: 'Ask our team about current in-store promotions.', image: '/market-basket-hero.png', alt: 'A basket of fresh ingredients and groceries' },
-    { title: 'More Savings. More Happiness.', description: 'Get in touch to hear about the latest promotions.', image: '/market-basket-delivery.png', alt: 'Grocery bags and fresh everyday essentials' },
+    { title: 'Discover Our Latest Offers', description: 'Ask our team about current in-store promotions.', image: '/market-basket-hero.png', alt: 'A shopping basket filled with packaged groceries and pantry essentials' },
+    { title: 'More Savings. More Happiness.', description: 'Get in touch to hear about the latest promotions.', image: '/market-basket-delivery.png', alt: 'Grocery bags filled with packaged foods and everyday essentials' },
   ],
   gallery: [] as { src: string; alt: string }[],
 }

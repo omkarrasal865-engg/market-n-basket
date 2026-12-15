@@ -6,7 +6,7 @@ import { business, mapsLink, whatsappLink } from '@/src/config/business'
 const serviceBenefits = [
   { icon: BadgeCheck, label: 'Quality Products' },
   { icon: Sparkles, label: 'Everyday Value' },
-  { icon: Truck, label: 'Home Delivery' },
+  { icon: Truck, label: 'Free Home Delivery' },
   { icon: MapPin, label: 'Three Convenient Stores' },
   { icon: HeartHandshake, label: 'Friendly Customer Service' },
 ]
@@ -27,7 +27,7 @@ function SectionHeading({ title, text, kicker }: { title: string; text?: string;
 
 function HeroSection() {
   return <section className="hero" id="home">
-    <div className="hero-media"><Image src="/market-basket-campaign.png" alt="Fresh groceries and a reusable shopping bag arranged for Market N Basket" fill priority sizes="100vw" className="hero-image" /></div>
+    <div className="hero-media"><Image src="/hero_banner.png" alt= " Packaged groceries and everyday essentials arranged for Market N Basket " fill priority sizes="100vw" className="hero-image" /></div>
     <div className="hero-wash" aria-hidden="true" />
     <div className="shell hero-inner">
       <div className="hero-copy">
@@ -38,7 +38,7 @@ function HeroSection() {
           <Link className="button button-primary" href="#categories">Explore Categories <ArrowRight size={18} /></Link>
           <a className="button button-light-outline" href={whatsappLink(messages.general)} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Shop via WhatsApp</a>
         </div>
-        <div className="hero-subline"><span className="hero-subline-mark" />Three Stores. Everyday Essentials. Home Delivery.</div>
+        <div className="hero-subline"><span className="hero-subline-mark" />Three Stores. Everyday Essentials. Free Home Delivery.</div>
       </div>
     </div>
     <a className="hero-scroll" href="#benefits" aria-label="Scroll to shopping benefits"><ArrowDownRight size={19} /></a>
@@ -88,8 +88,8 @@ function OffersSection() {
 function AboutSection() {
   return <section className="about-section section-pad" id="about">
     <div className="shell about-grid">
-      <div className="about-image-wrap"><Image src="/market-basket-hero.png" alt="Fresh everyday ingredients arranged in a shopping basket" fill sizes="(max-width: 760px) 100vw, 48vw" className="about-image" /><span className="about-image-label">GOOD FOOD. EVERYDAY LIFE.</span></div>
-      <div className="about-copy"><span className="section-kicker">A LOCAL STORY, SINCE 2023</span><h2>Your Trusted Neighbourhood Supermarket</h2><p>Market N Basket brings groceries, daily essentials, household products and personal care together for families across Latur.</p><p>With three convenient locations, a welcoming shopping experience and home delivery available, we make it easier to take care of everyday needs.</p><Link href="#stores" className="text-link">Meet us in Latur <ArrowRight size={16} /></Link></div>
+      <div className="about-image-wrap"><Image src="/aabout_us.jpg" alt= " Packaged groceries and pantry staples arranged in a shopping basket " fill sizes="(max-width: 760px) 100vw, 48vw" className="about-image" /><span className="about-image-label">GOOD FOOD. EVERYDAY LIFE.</span></div>
+      <div className="about-copy"><span className="section-kicker">A LOCAL STORY, SINCE 2023</span><h2>Your Trusted Neighbourhood Supermarket</h2><p>Market N Basket brings groceries, daily essentials, household products and personal care together for families across Latur.</p><p>With three convenient locations, a welcoming shopping experience and Free home delivery available, we make it easier to take care of everyday needs.</p><Link href="#stores" className="text-link">Meet us in Latur <ArrowRight size={16} /></Link></div>
     </div>
   </section>
 }
@@ -97,9 +97,9 @@ function AboutSection() {
 function DeliverySection() {
   return <section className="delivery-section" id="delivery">
     <div className="delivery-banner">
-      <Image src="/market-basket-delivery.png" alt="Paper grocery bags and fresh everyday essentials at home" fill sizes="100vw" className="delivery-photo" />
+      <Image src="/market-basket-delivery.png" alt= " Paper grocery bags filled with packaged groceries and daily essentials " fill sizes="100vw" className="delivery-photo" />
       <div className="delivery-wash" aria-hidden="true" />
-      <div className="shell delivery-content"><span className="delivery-kicker"><ShoppingBasket size={17} /> YOUR EVERYDAY, MADE EASIER</span><h2>Your Everyday Essentials,<br />Delivered to Your Doorstep.</h2><p>Send us your grocery requirements on WhatsApp and enjoy convenient home delivery from Market N Basket.</p><a className="button button-dark-orange" href={whatsappLink(messages.delivery)} target="_blank" rel="noreferrer">Order on WhatsApp <ArrowRight size={18} /></a><small>Availability and delivery charges can be confirmed through WhatsApp.</small></div>
+      <div className="shell delivery-content"><span className="delivery-kicker"><ShoppingBasket size={17} /> YOUR EVERYDAY, MADE EASIER</span><h2>Your Everyday Essentials,<br />Delivered to Your Doorstep.</h2><p>Send us your grocery requirements on WhatsApp and enjoy convenient Free home delivery from Market N Basket.</p><a className="button button-dark-orange" href={whatsappLink(messages.delivery)} target="_blank" rel="noreferrer">Order on WhatsApp <ArrowRight size={18} /></a><small>Availability and delivery charges can be confirmed through WhatsApp.</small></div>
     </div>
   </section>
 }

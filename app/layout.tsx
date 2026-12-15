@@ -13,7 +13,7 @@ const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' } )
 export const metadata: Metadata = {
   metadataBase: business.siteUrl ? new URL(business.siteUrl) : undefined,
   title: 'Market N Basket | Supermarket & Grocery Store in Latur',
-  description: 'Market N Basket is your neighbourhood supermarket in Latur, offering groceries, daily essentials, household products, exciting offers and home delivery through three convenient store locations.',
+  description: 'Market N Basket is your neighbourhood supermarket in Latur, offering groceries, daily essentials, household products, exciting offers and Free home delivery through three convenient store locations.',
   applicationName: business.brand,
   openGraph: {
     title: 'Market N Basket | Supermarket & Grocery Store in Latur',
